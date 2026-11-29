@@ -13,8 +13,6 @@ The user supplies an idea, not an art-direction specification. The designer auth
 - Observable completion conditions for task clarity, composition, type, graphics, states and craft. Separate must-haves from exploratory preferences and implementation-stage checks.
 - Explicit exclusions and unresolved assumptions. Keep the original deliverables visible as the design develops.
 
-Example from a logistics idea: “A dispatcher can identify the highest-risk hub in the overview and reach the affected shipment detail. Risk must be more salient than healthy connections. A dense table remains legible at the smaller working viewport. The same accent/shape language carries across overview and detail.” These are design targets, not claims of measured user success.
-
 Write one compact document, not another long PRD. Its initial version is a hypothesis. Direction choice and checkpoint-2 feedback refine it; they do not silently remove original requirements. Present a brief target summary with the normal direction presentation; no extra mandatory approval gate.
 
 ## Plan screen coverage

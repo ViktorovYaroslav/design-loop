@@ -63,24 +63,29 @@ To install from a local checkout, run `node /path/to/design-loop/bin/design-loop
 ```mermaid
 flowchart TD
     A["Brief, audience and screen inventory"] --> B["Choose a visual character and study references"]
-    B --> C["Build three directions on two screens each"]
+    B --> C["Build three directions on one key screen"]
     C --> D{"1. Choose a direction"}
     D -->|More options| C
-    D -->|Selected| E["Refine the pair, adapt it and test difficult states"]
+    D -->|Preferred| V["Explore three variations"]
+    V --> W{"Choose a variation"}
+    W -->|Reject all| V
+    W -->|Selected| E["Test on a companion screen, then adapt"]
     E --> F["Unslop and independent review"]
     F --> G{"2. Approve refined samples"}
     G -->|Refine or redraw| E
     G -->|Approved| H["Build the UI kit and all agreed screens"]
     H --> I["Final review and editable FigCraft handoff"]
     classDef checkpoint fill:#fef3c7,stroke:#a16207,color:#422006;
-    class D,G checkpoint;
+    class D,W,G checkpoint;
 ```
 
 Choose **Restrained**, **Expressive / Fancy**, or **Balanced** before visual research. The designer then builds each screen in focused passes.
 
 **Composition → visual language → content and graphics → components and craft → adaptations and states → motion intent → editorial review**
 
-Before the first checkpoint, the designer compares the full viewport and a task-critical fragment at 100% with relevant references. Component libraries such as MUI X and shadcn/ui inform complex controls and states. [Full workflow](workflow/FLOW.md) · [Progressive construction](workflow/PROGRESSIVE-BUILD.md) · [Reference research](workflow/REFERENCE-RESEARCH.md)
+Before the first checkpoint, the designer compares the full viewport and a task-critical fragment at 100% with relevant references. Select reusable component kits before detailed screens; test editable imports and relevant states. [Full workflow](workflow/FLOW.md) · [Progressive construction](workflow/PROGRESSIVE-BUILD.md) · [Reference research](workflow/REFERENCE-RESEARCH.md)
+
+The component catalog covers Fluent 2, Material 3, Apple Design Resources, Carbon and Untitled UI, with MUI and SAP Fiori as specialist sources. Select the kit for the task and platform, then check asset terms and representative FigCraft imports before reuse. The catalog links to sources; each project obtains its own permitted assets.
 
 For a full product, the handoff includes an editable UI kit, a page map and coverage of the agreed screen inventory. The designer announces independent reviews and summarizes their findings and fixes. [Independent review](workflow/INDEPENDENT-REVIEW.md) · [Final acceptance](workflow/FINAL-ACCEPTANCE.md)
 

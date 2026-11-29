@@ -7,6 +7,10 @@ Read STATE. For an explicitly requested fresh cycle, verify RESET first; never r
 
 The user need not know the desired appearance. Form visual hypotheses independently and ask only about necessary product facts and constraints.
 
+At each phase transition, report the current phase, latest decision and next decision in one short line. Keep docs/STATE.md current with the phase, current document and frame IDs, latest explicit user choice, pending decision and next action. Record comparisons and rejected options in docs/ROUNDS.md. A preference is not final approval. Resume existing work at its recorded checkpoint; local flow and existing approvals remain authoritative.
+
+Before visual work, identify the user, situation, main job and decision, and real content. When the product model is unsettled, compare two or three meaningfully different approaches, their journeys and trade-offs, recommend one and let the user choose. Skip this choice when the brief already settles it. Map the main path and recovery only where needed to resolve a material uncertainty. Record outcomes in TARGET.
+
 ## 0.5. Select style character
 Read STYLE-CHARACTER.md and ask one concise selector: Restrained, Expressive / Fancy, or Balanced. Explain that fonts, theme and specific art direction remain the agent's responsibility. If the user already explicitly chose for this iteration, record that instead of asking again. If they explicitly delegate, choose and document the delegation. Otherwise wait for the answer before visual hypotheses/research; data and scope inspection may continue. Record the preference and references in the active docs/STYLE-PREFERENCE.md. Never infer a choice just from uploaded examples.
 
@@ -20,7 +24,7 @@ Read REALISTIC-VALIDATION.md and TASK-WALKTHROUGH.md. Define 3–5 task goals/st
 
 ## 1. Form visual hypotheses with Taste
 
-First follow DESIGN-TARGET.md to draft the compact docs/TARGET.md from the idea, selected character, tasks and viewport. Record the delivery scope and screen inventory before drawing the representative pair. An explicit checkpoint stop stays in force until the user authorizes continuation. Define observable goals and stable screen/state IDs. The user need not supply a detailed visual specification; assumptions and routine art-direction decisions belong to the designer. Refine the target through existing checkpoints, without adding a new mandatory approval step.
+First follow DESIGN-TARGET.md to draft the compact docs/TARGET.md from the idea, selected character, tasks and viewport. Record the delivery scope and screen inventory before drawing the representative pair. An explicit checkpoint stop stays in force until the user authorizes continuation. Define observable goals and stable screen/state IDs. The user need not supply a detailed visual specification; assumptions and routine art-direction decisions belong to the designer. Refine the target through the design checkpoints without a separate target approval step.
 Read Taste SKILL.md and copy.md, copy-voice.md, system.md, layout-v4.md and sections.md. Open photos.md, moments.md and relevant sections-library recipes as needed. Taste leads visual work throughout the cycle, not only at startup. Adapt website-specific instructions according to AGENTS.
 
 Propose three hypotheses within the selected character; do not use the slots as one restrained, one expressive and one balanced option. For each define the intended impression, first point of attention, distinctive visual device, and balance between emotional appeal and practical task completion. “Modern, clean, usable” is not a direction. Subject matter does not prescribe a palette.
@@ -32,26 +36,19 @@ Use the selected character to choose references, and distinguish UI treatment fr
 
 Follow REFERENCE-RESEARCH.md. Inspo MCP is optional when available; it already supplies archive screenshots and does not require Playwright for static research. Use a capable existing browser connector only when actual live-reference behavior matters. Distinguish style inspiration from quality benchmarks and task examples. Never claim motion observation from a static image.
 
-Consult component examples from the brief's existing system or relevant libraries when a complex control matters to a core task. Carry the chosen pattern and required states into the samples. Apply the FigCraft reuse checks in REFERENCE-RESEARCH before adopting a ready-made design component.
+Before detailed samples, select component sources using REFERENCE-RESEARCH. Prefer existing project components, then suitable ready-made platform kits. Verify imports before reuse and record a fallback when a source is unavailable. Carry relevant states into samples.
 
 In RESEARCH record each source URL/path, the image actually viewed, how scale/hierarchy/type/density/imagery work, and the principle adapted to this product. A reference name is not analysis. Connect a concrete Taste recipe or principle to a decision and a screenshot. Reading template source is allowed; creating HTML solely to render examples is outside scope. Report unavailable images honestly.
 
-## 3. Develop three directions on two screens each
+## 3. Explore the key screen
 
-Use PROGRESSIVE-BUILD.md: explore rough primary-screen compositions and select three distinct candidates before developing their companion screens and visual language. Establish composition with realistic content, then finish graphics/content and refine sample components/craft. Compare screenshots after focused passes; do not execute a whole screen as one unchecked batch. All candidate pairs must be visually convincing before checkpoint 1. The passes are internal work, not new user gates.
+Use PROGRESSIVE-BUILD to explore rough compositions, then finish three distinct directions on the same key screen at the same viewport with the same realistic content. Vary hierarchy, composition and the task-specific visual, not just palette. Choose icons through ICONOGRAPHY and color proportions through VISUAL-BALANCE. Use semantic FigCraft containers and appropriate component sources from the start. Inspect whole viewports and task-critical details against actual viewed benchmarks. Check character and useful disclosure before presentation.
 
-Choose the primary icon family through ICONOGRAPHY.md and a contextual color-area budget through VISUAL-BALANCE.md. Default standard UI icons to actual Lucide SVGs unless a justified alternative fits better. Record asset provenance and exact package mapping; do not hand-draw substitutes for standard icons. Proportions guide visual hierarchy, not formula compliance.
-Read the local figcraft-file-craft skill before building. Plan the page map and create the Directions page for candidate pairs. Create named semantic containers immediately: a control's label/icon belongs inside its frame; related artwork belongs inside a meaningful group. Use suitable auto layout and stable node IDs. Early exploration does not require a full library, but it does require an understandable tree. Inspect existing controls before drawing copies.
+**Checkpoint 1 — directions:** show three screens with their trade-offs and a recommendation. Preserve rejected options. Wait for the user’s choice. The user may reject all; use their feedback to produce another set and wait again. A preferred direction authorizes exploration, not final approval.
 
-Use the same product content in all directions. Each direction includes two desktop screens representing complementary tasks from the active brief: six representative screens, not a complete product or isolated decorative heroes.
+Create three variations of the preferred direction on that same screen. Push hierarchy, the distinctive task-related visual, and craft; each should remain a complete coherent candidate. Compare at the same viewport and wait for the user to choose, combine elements or reject all variations. On rejection, use their feedback for a new round and wait again. Record the decision and keep previous rounds. Then develop a companion screen for a different core task to test whether the winning idea transfers. If it does not, revise and show the affected composition before adaptation. The user can revisit the direction at any point.
 
-Vary composition, typographic character, imagery and hierarchy, not just color. The visual idea must survive across both screens rather than depend on one map or photograph. Replace placeholders before presentation. Select imagery or data graphics for relevance, quality and clarity. For analytical products, charts and tables may lead; photography is not mandatory. Avoid introducing unsupported data. Preserve licenses and distinguish generated imagery from real photographs.
-
-Use frontend-design to critique specificity to the brief. In the chosen viewport model, check initial visible content and navigation anchors. Follow the comparison in PROGRESSIVE-BUILD before checkpoint 1. Review the whole first viewport, then a task-critical fragment at native scale. Use Taste to correct the priority gaps and recheck the affected screens before showing work.
-
-Before checkpoint 1, apply STYLE-CHARACTER's visible-character check and CHARACTER-AUDIT's recognizable-language criteria to both screens. Inspect sparse dominant blocks, useful detail/disclosure, reader-facing copy and graphic finish. Correct clear mismatches within the current rounds; do not call a generic recolored kit Fancy because the geometry is valid. Repeated controls must follow file-craft's persistent-layout procedure from construction onward.
-
-**Checkpoint 1:** present three pairs, explain their differences, recommend one and wait for the user's choice. The user responds to images rather than writing a professional design brief.
+Before polishing, inspect the chosen composition with a cold first look: record first attention, apparent task and product-specific visual. Compare with a viewed benchmark on a named dimension. If the main composition or focal visual is weak, redraw it and compare at the same viewport. Distinguish expert inspection from observed user testing.
 
 ## 4. Refine the selected direction
 Create design/DIRECTION.md: selected style character and its concrete interpretation, visual promise, 3–5 concrete principles, recognizable device across screens, imagery/type rules and constraints that preserve identity. This becomes the visual reference for subsequent work.

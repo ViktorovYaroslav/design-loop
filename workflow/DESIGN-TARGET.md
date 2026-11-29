@@ -21,7 +21,7 @@ Write one compact document, not another long PRD. Its initial version is a hypot
 
 For a full product, map the journeys from entry to outcome before drawing directions. Include core, entry, secondary and recovery routes where the product needs them. Use a compact screen inventory in TARGET with stable IDs, route or task, required states and sizes, and the stage that will deliver them. Consider onboarding, sign-in, registration, recovery, settings and account screens only where the product or brief needs them. Account-free products can record that choice and move on. Give each route a destination and a way back or out where relevant.
 
-Mark which two screens represent the direction at checkpoint 1 and which families are due after checkpoint 2. Update the inventory when scope changes explicitly. Carry the full inventory into acceptance, including any agreed exclusions or deferred requirements.
+Mark the key screen for checkpoint 1, the companion task screen for the selected variation, and the families due after checkpoint 2. Update the inventory when scope changes explicitly. Carry the full inventory into acceptance, including any agreed exclusions or deferred requirements.
 
 ## Calibrate expectations with evidence
 

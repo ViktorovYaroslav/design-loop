@@ -14,7 +14,7 @@ Plan the page map before drawing. Use these roles in a new file, adapted to the 
 | Page | Contains |
 |---|---|
 | `Brief` | Product goal, scope, and links or pointers to the primary frames when the project needs a cover. |
-| `Directions` | Candidate pairs and any comparison variants. Group by candidate. |
+| `Directions` | Direction and variation rounds, rejected candidates and the selected companion screen. Group by round. |
 | `Foundations` | Color, type, spacing, layout rules, and relevant styles or variables. |
 | `Components` | Canonical UI kit sources, organized by family with representative variants. |
 | `Screens` | Current deliverable screens, grouped by journey with viewport sizes together. |

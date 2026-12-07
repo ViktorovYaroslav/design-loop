@@ -1,35 +1,29 @@
 {
   "name": "design-loop",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Install and update the Design Loop workflow in a project",
+  "version": "2.0.0",
+  "private": false,
+  "description": "An installable, human-guided workflow for web interface design",
+  "type": "module",
   "bin": {
-    "design-loop": "bin/design-loop.mjs"
+    "design-loop": "bin/install.mjs"
   },
   "files": [
-    "bin/design-loop.mjs",
-    ".agents/skills",
-    "workflow",
-    "licenses",
-    "AGENTS.md",
-    "dependencies.lock.json",
-    "THIRD-PARTY-NOTICES.md",
-    "!.agents/skills/taste-skill/assets/**",
-    "!.agents/skills/taste-skill/scripts/**",
-    "!.agents/skills/ui-ux-pro-max/scripts/tests/**",
-    "!.agents/skills/unslop/agents/**",
-    "!.agents/skills/unslop/scripts/**",
-    "!**/__pycache__/**",
-    "!**/*.py[cod]"
+    "LICENSE",
+    "README.md",
+    ".agents/skills/design-loop/**",
+    "templates/design-workspace/**",
+    "bin/install.mjs"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=18"
   },
-  "scripts": {
-    "test": "node --test"
-  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ViktorovYaroslav/design-loop.git"
+  },
+  "homepage": "https://github.com/ViktorovYaroslav/design-loop#readme",
+  "bugs": {
+    "url": "https://github.com/ViktorovYaroslav/design-loop/issues"
   }
 }

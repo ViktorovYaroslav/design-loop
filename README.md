@@ -1,133 +1,72 @@
-# Design Loop
+# Design Loop v2
 
-An agent-led workflow for taking a product idea to editable, reviewed screens and a design system in FigCraft. Works with Codex and Claude Code.
+An installable, human-guided workflow for designing web interfaces. It takes an idea through problem framing, research, an interactive HTML wireframe, review, visual direction, and design handoff. It prepares designs; building the application is a separate task.
 
-[Quick start](#quick-start) · [Workflow](#how-the-loop-works) · [FigCraft](#figcraft-integration) · [Included skills](#included-skills) · [Project layout](#project-layout)
+## Install from a checkout
 
-## Quick start
-
-**1. Install from the target project root.** Use Git and either Node.js 20+ with npm or Bun. Resolve `main` to a commit before invoking the installer so the launcher can cache each revision separately.
+From the target project's root, run the installer from this repository:
 
 ```sh
-revision=$(git ls-remote https://github.com/ViktorovYaroslav/design-loop.git refs/heads/main | cut -f1)
-test -n "$revision" && npx --yes --package="github:ViktorovYaroslav/design-loop#$revision" -- design-loop init
+node /path/to/design-loop/bin/install.mjs
+# or, with Bun
+bun /path/to/design-loop/bin/install.mjs
 ```
 
-For Bun, use the same `revision`:
+By default, the skill is installed for both Codex and Claude Code. Choose one agent or a different project directory with flags:
 
 ```sh
-test -n "$revision" && bunx --bun --package "github:ViktorovYaroslav/design-loop#$revision" design-loop init
+node /path/to/design-loop/bin/install.mjs --agent codex
+node /path/to/design-loop/bin/install.mjs --agent claude-code
+node /path/to/design-loop/bin/install.mjs --agent both --design-dir product-designs /path/to/project
 ```
 
-<details>
-<summary>PowerShell commands</summary>
+The installer asks where design workspaces should live, suggesting `design` by default. If that directory already exists, it asks for another path and leaves existing files untouched. For non-interactive use, pass `--design-dir <relative-path>`; that path must not already exist. The installer copies the same skill folder to `.agents/skills/design-loop` for Codex and `.claude/skills/design-loop` for Claude Code, creates a workspace scaffold, and records its path in `.design-loop/config.json`. It stops before writing if any selected skill/config destination already exists. Installation adds no dependencies to the target application's `package.json`.
 
-```powershell
-$ref = git ls-remote https://github.com/ViktorovYaroslav/design-loop.git refs/heads/main
-if ($LASTEXITCODE -ne 0 -or -not $ref) { throw 'Could not resolve Design Loop main.' }
-$revision = ($ref -split '\s+')[0]
-$package = "github:ViktorovYaroslav/design-loop#$revision"
-npx --yes "--package=$package" -- design-loop init
-# Or use Bun
-# bunx --bun --package $package design-loop init
+## Install from npm
+
+The package is not published yet. Once it is available in the npm registry, the same CLI can be run without cloning this repository:
+
+```sh
+npx --yes design-loop@2 install
+bunx --bun design-loop@2 install
 ```
 
-</details>
+Both commands install the same package and invoke the same installer; a separate Bun package or installer is not needed. `npx` runs the Node CLI, while `bunx --bun` runs it with Bun.
 
-| Client | Installer flag | Skill location | Invoke |
-| --- | --- | --- | --- |
-| Codex | `--agent codex` (default) | `.agents/skills/design-loop/` | `$design-loop` |
-| Claude Code | `--agent claude` | `.claude/skills/design-loop/` | `/design-loop` |
-
-Append the flag to `init`. To use both clients, run `init` once for each. Both use the same `design/` directory.
-
-**2. Connect FigCraft MCP** in the client you use for design work. The UI UX Pro Max recommendation script uses Python 3.
-
-**3. Invoke the skill and give it a brief.** Name the workspace when resuming an existing design.
+## What gets installed
 
 ```text
-$design-loop Create a new design at design/my-product. My idea: <product, audience, main task>.
+target-project/
+├── .agents/skills/design-loop/   # Codex
+│   ├── SKILL.md
+│   └── references/
+├── .claude/skills/design-loop/   # Claude Code, when selected
+│   ├── SKILL.md
+│   └── references/
+
+├── .design-loop/config.json     # configured design directory
+└── design/                       # default; may be renamed at install
+    ├── README.md
+    └── _template/
+        ├── BRIEF.md
+        ├── RESEARCH.md
+        ├── DESIGN-NOTES.md
+        ├── ATTRIBUTIONS.md
+        └── assets/README.md
 ```
 
-<details>
-<summary>Update or run from a local checkout</summary>
+For each new design, the agent copies `_template/` to `<design-directory>/<slug>/`, then creates `design.html` and any needed local assets there. The shared template remains unchanged. Static HTML previews run through a lightweight HTTP server on `localhost`; if selected components need JSX compilation or package dependencies, keep that setup inside the design's own folder.
 
-Resolve `main` again with the commands above and replace `init` with `update`. Use the same agent flag you installed with. The `#main` package spec can reuse an older launcher cache, so pass the resolved commit. To install a fixed revision, set `revision` to its full commit SHA. The installer checks the managed skill for local edits before replacing it. Your designs stay in `design/`.
+The agent-specific paths follow the current [Codex skill installation guide](https://developers.openai.com/api/reference/cli) and [Claude Code skills guide](https://code.claude.com/docs/en/skills).
 
-To install from a local checkout, run `node /path/to/design-loop/bin/design-loop.mjs init` from the target project's root. You can also work directly in the Design Loop checkout. Invoke the skill there and use `experiments/<slug>/` as your design workspace.
+## Preview designs
 
-</details>
+Open design prototypes through `localhost` over HTTP. A static HTML design can use a lightweight server such as `python -m http.server 4173 --bind 127.0.0.1`; React components that need JSX compilation or package dependencies should use a development server isolated inside that design's workspace. Prototype dependencies do not belong in the host application's manifest.
 
-## How the loop works
+## Develop this workflow
 
-```mermaid
-flowchart TD
-    A["Brief, audience and screen inventory"] --> B["Choose a visual character and study references"]
-    B --> C["Build three directions on one key screen"]
-    C --> D{"1. Choose a direction"}
-    D -->|More options| C
-    D -->|Preferred| V["Explore three variations"]
-    V --> W{"Choose a variation"}
-    W -->|Reject all| V
-    W -->|Selected| E["Test on a companion screen, then adapt"]
-    E --> F["Unslop and independent review"]
-    F --> G{"2. Approve refined samples"}
-    G -->|Refine or redraw| E
-    G -->|Approved| H["Build the UI kit and all agreed screens"]
-    H --> I["Final review and editable FigCraft handoff"]
-    classDef checkpoint fill:#fef3c7,stroke:#a16207,color:#422006;
-    class D,W,G checkpoint;
-```
-
-Choose **Restrained**, **Expressive / Fancy**, or **Balanced** before visual research. The designer then builds each screen in focused passes.
-
-**Composition → visual language → content and graphics → components and craft → adaptations and states → motion intent → editorial review**
-
-Before the first checkpoint, the designer compares the full viewport and a task-critical fragment at 100% with relevant references. Select reusable component kits before detailed screens; test editable imports and relevant states. [Full workflow](workflow/FLOW.md) · [Progressive construction](workflow/PROGRESSIVE-BUILD.md) · [Reference research](workflow/REFERENCE-RESEARCH.md)
-
-The component catalog covers Fluent 2, Material 3, Apple Design Resources, Carbon and Untitled UI, with MUI and SAP Fiori as specialist sources. Select the kit for the task and platform, then check asset terms and representative FigCraft imports before reuse. The catalog links to sources; each project obtains its own permitted assets.
-
-For a full product, the handoff includes an editable UI kit, a page map and coverage of the agreed screen inventory. The designer announces independent reviews and summarizes their findings and fixes. [Independent review](workflow/INDEPENDENT-REVIEW.md) · [Final acceptance](workflow/FINAL-ACCEPTANCE.md)
-
-## FigCraft integration
-
-<img src="https://raw.githubusercontent.com/storytold/figcraft/5c2a378494df9e8c6dec9da117e9b63d49633fda/assets/app-icon/figcraft-128.png" width="64" align="right" alt="FigCraft app icon" />
-
-FigCraft is the interface design and prototyping editor used throughout Design Loop. The agent works in the project's document through FigCraft MCP. It builds editable frames, auto layouts and reusable components, then checks screenshots and inspects the layer tree. The handoff includes the native `.figcraft` file and review exports.
-
-[FigCraft](https://getartcraft.com/apps/figcraft) · [MCP documentation](https://github.com/storytold/figcraft/blob/main/docs/mcp.md) · [App icon credit](https://github.com/storytold/figcraft/blob/5c2a378494df9e8c6dec9da117e9b63d49633fda/assets/app-icon/LICENSE.txt)
-
-## Included skills
-
-`design-loop` is the entry point. It opens these six bundled skills as needed.
-
-| Skill | Role in the workflow |
-| --- | --- |
-| [Taste](.agents/skills/taste-skill/SKILL.md) | Leads visual research, composition and art direction. |
-| [Frontend Design](.agents/skills/frontend-design/SKILL.md) | Critiques whether the design feels specific to the product. |
-| [UI UX Pro Max](.agents/skills/ui-ux-pro-max/SKILL.md) | Supports UX and design-system decisions after sample approval. |
-| [Emil Design Engineering](.agents/skills/emil-design-eng/SKILL.md) | Refines controls, interaction states and motion intent. |
-| [Unslop](.agents/skills/unslop/SKILL.md) | Audits visual hierarchy, repetition, copy and finish. |
-| [FigCraft File Craft](.agents/skills/figcraft-file-craft/SKILL.md) | Guides editable layer structure, auto layout and component reuse. |
-
-The package includes the workflow, selected references and required license notices. [Skill roles and source revisions](workflow/SKILLS.md) · [Dependency lock](dependencies.lock.json)
-
-## Project layout
-
-```text
-my-project/
-├── .agents/skills/design-loop/    # or .claude/skills/design-loop/
-│   ├── SKILL.md                  # entry point
-│   ├── workflow/                 # method, checkpoints and reviews
-│   └── .agents/skills/           # bundled companion skills
-└── design/<slug>/
-    ├── <name>.figcraft           # editable design
-    ├── docs/                     # brief, state and review records
-    └── evidence/                 # current exports and verification
-```
-
-Design Loop delivers editable FigCraft files, exports and review evidence. Implementation is a separate step. [Final acceptance](workflow/FINAL-ACCEPTANCE.md)
+The source skill is in `.agents/skills/design-loop/`. Its supporting references are packaged alongside it. Example designs, generated screenshots, and browser-run artifacts are kept out of the installable package.
 
 ## License
 
-Original Design Loop material is available under the [MIT license](LICENSE). Bundled skills and attributed adaptations retain their own terms. [Third-party notices](THIRD-PARTY-NOTICES.md)
+Design Loop is available under the [MIT license](LICENSE).

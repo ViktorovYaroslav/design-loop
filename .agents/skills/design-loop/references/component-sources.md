@@ -8,6 +8,13 @@ Inspect the app's own components and design tokens first. Reuse them when they f
 
 ## Base UI and layout
 
+Search at the scale of the task: complete screens or flows, layouts, blocks and individual components. For each exact item verify source availability, license and third-party assets; the following are discovery entry points, not blanket permissions:
+
+- [Watermelon UI](https://ui.watermelon.sh/): React components, landing/product blocks, dashboards and templates. Start with its blocks and templates for page structure; check exact source and dependencies.
+- [Groot Studio](https://grootstudio.dev/): offers templates, blocks and components; inspect each item's availability and terms before reuse.
+- [Kairo UI](https://www.kairoui.online/): landing-page templates, with a Next.js focus. The site describes templates as MIT; verify the selected template, bundled assets and dependencies individually. A local React/Next build may be needed for the HTML preview.
+- [beUI](https://beui.dev/): React/Next components, blocks and motion interactions; the site offers free and Pro material. Treat motion as a visual-identity-stage option, and check exact item terms, dependencies and reduced-motion behavior.
+
 - [shadcn/ui components](https://ui.shadcn.com/docs/components): open code added to the project, rather than a single runtime component package. Check the exact registry item and listed package dependencies. Components commonly assume React and Tailwind and may use project aliases, TypeScript, or supporting utilities; a browser-only HTML preview may need a documented adaptation and local CSS.
 - [BoardUI components](https://www.boardui.com/components): React + Tailwind CSS v4 source, installed into a project with semantic theme tokens and generated CSS. The current license page (updated 2 December 2026) says public free source is MIT-licensed and may be used in end products, while prohibiting redistribution of its source or recognizable derivatives and tools that browse, preview, generate, export, or customize that source. Pro source additionally requires a paid developer license. Do not bundle BoardUI source in this reusable skill, its examples/templates, or a shared component catalogue; use it only in a concrete target project where the license permits. The public getting-started page describes React + Tailwind v4 generally, but the tested CLI's `init --help` says it sets up an existing Next.js project; check framework support for the exact installation route. A direct one-HTML preview may require a local build to produce JS/CSS assets; do not imply raw TSX/Tailwind source runs in a browser.
 

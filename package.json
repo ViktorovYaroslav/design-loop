@@ -10,6 +10,7 @@
   "files": [
     "LICENSE",
     "README.md",
+    "docs/showcase/**",
     ".agents/skills/design-loop/**",
     "templates/design-workspace/**",
     "bin/install.mjs"

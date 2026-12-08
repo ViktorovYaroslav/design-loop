@@ -68,7 +68,7 @@ if (!projectStat?.isDirectory()) {
 const projectRealPath = await realpath(projectRoot);
 const selectedAgents = agent === "both" ? ["codex", "claude-code"] : [agent];
 const skillTargets = selectedAgents.map((name) => resolve(projectRoot, ...destinations[name]));
-const configTarget = resolve(projectRoot, ".design-loop", "config.json");
+const configTarget = resolve(projectRoot, ".design-loop.json");
 
 async function pathExists(path) {
   try {
@@ -164,7 +164,6 @@ for (const target of skillTargets) {
   console.log(`Installed Design Loop skill at ${target}`);
 }
 
-await mkdir(dirname(configTarget), { recursive: true });
 await writeFile(configTarget, `${JSON.stringify({ designDirectory: designWorkspace.relativePath }, null, 2)}\n`, { flag: "wx" });
 await mkdir(dirname(designWorkspace.target), { recursive: true });
 await cp(workspaceTemplateSource, designWorkspace.target, { recursive: true, errorOnExist: true, force: false });

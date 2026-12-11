@@ -8,6 +8,9 @@
 ## User flow and states
 -
 
+## Final screenshots
+- Screen/theme captures (`assets/screenshots/`):
+
 ## Interaction and responsive behavior
 -
 
@@ -20,7 +23,9 @@
 - Chart/visual alternatives:
 
 ## Feedback and iterations
--
+- Accepted:
+- Rejected:
+- Deferred:
 
 ## Known gaps and mocked behavior
 -

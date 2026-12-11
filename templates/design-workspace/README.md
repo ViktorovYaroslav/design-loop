@@ -7,7 +7,7 @@ Each design folder should contain:
 - `BRIEF.md` — agreed problem, audience, scope, and success criteria.
 - `RESEARCH.md` — evidence, references, requirements, and open questions.
 - `design.html` — the browser-openable design entry point.
-- `DESIGN-NOTES.md` — interaction, responsive, accessibility, and review notes.
+- `DESIGN-NOTES.md` — screen/state map, final screenshot links, interaction, responsive, accessibility, and review notes.
 - `ATTRIBUTIONS.md` — component, asset, source, and license notes.
 - `assets/` — local assets and permitted component files.
 

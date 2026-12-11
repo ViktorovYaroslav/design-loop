@@ -2,51 +2,31 @@
 
 An installable, human-guided workflow for designing web interfaces. It takes an idea through problem framing, research, an interactive HTML wireframe, review, visual direction, and design handoff. It prepares designs; building the application is a separate task.
 
-## Example projects
+## Example project
 
-These screenshots show interactive browser prototypes produced through five separate Design Loop runs. Project names, listings, locations, prices, metrics, and stories are fictional; imagery is illustrative. These are design artifacts, not production applications, and no target-user sessions were conducted.
+**Orbit Ledger** is one concept carried through a Design Loop run: a personal crypto portfolio with a product home page, sign-in, and portfolio dashboard. The dashboard has Overview, Assets, and Activity views, shown in both light and graphite themes. Names and financial data are synthetic; the sign-in is a mock, with no wallet or exchange connection. This is a design prototype, not a production finance application.
 
-### Solstice — solar operations dashboard
+Full-page browser captures. Click an image to open it at full size.
 
-Compare energy production with expected output, review active alerts, and inspect individual sites.
+| Screen | Light | Dark |
+| --- | --- | --- |
+| Home | [![Orbit Ledger home in light theme](docs/showcase/crypto-home-light.png)](docs/showcase/crypto-home-light.png) | [![Orbit Ledger home in dark theme](docs/showcase/crypto-home-dark.png)](docs/showcase/crypto-home-dark.png) |
+| Sign in | [![Orbit Ledger sign-in in light theme](docs/showcase/crypto-login-light.png)](docs/showcase/crypto-login-light.png) | [![Orbit Ledger sign-in in dark theme](docs/showcase/crypto-login-dark.png)](docs/showcase/crypto-login-dark.png) |
+| Portfolio overview | [![Orbit Ledger portfolio overview in light theme](docs/showcase/crypto-overview-light.png)](docs/showcase/crypto-overview-light.png) | [![Orbit Ledger portfolio overview in dark theme](docs/showcase/crypto-overview-dark.png)](docs/showcase/crypto-overview-dark.png) |
+| Assets | [![Orbit Ledger assets view in light theme](docs/showcase/crypto-assets-light.png)](docs/showcase/crypto-assets-light.png) | [![Orbit Ledger assets view in dark theme](docs/showcase/crypto-assets-dark.png)](docs/showcase/crypto-assets-dark.png) |
+| Activity | [![Orbit Ledger activity view in light theme](docs/showcase/crypto-activity-light.png)](docs/showcase/crypto-activity-light.png) | [![Orbit Ledger activity view in dark theme](docs/showcase/crypto-activity-dark.png)](docs/showcase/crypto-activity-dark.png) |
 
-![Solstice solar operations dashboard with portfolio metrics, an energy chart, and site alerts](docs/showcase/solstice.webp)
-
-### Tidepool — coastal restoration landing page
-
-Explore sample restoration sites, learn the project steps, and choose a donation or volunteer action.
-
-![Tidepool landing page with a project selector and coastal restoration story](docs/showcase/tidepool.webp)
-
-### Forma — home objects store
-
-Browse a product collection, filter and sort items, choose a finish, and review the cart.
-
-![Forma home objects store with an editorial product collection and filters](docs/showcase/forma.webp)
-
-### Fieldnote — cabin booking experience
-
-Search by place, dates, and guests, refine available stays, and review a sample trip estimate.
-
-![Fieldnote cabin booking page with a search form and stay listings](docs/showcase/fieldnote.webp)
-
-### Margin — architecture journal
-
-Discover sample stories by topic or search, then open, save, and share an article.
-
-![Margin architecture journal with a featured story and editorial photography](docs/showcase/margin.webp)
-
-The full prototype workspaces are not distributed in this package. Images included in these README previews are credited in [showcase attributions](docs/showcase/ATTRIBUTIONS.md).
+The prototype combines adapted existing components and source patterns; the screenshots and component sources are credited in [showcase attributions](docs/showcase/ATTRIBUTIONS.md). The full prototype workspace is not distributed in this package.
 
 ## How the workflow works
 
-1. Define the user problem, scope, constraints, and success criteria.
-2. Research the project, users, and relevant products; separate evidence from assumptions.
-3. Build an interactive HTML wireframe from project components or suitable, documented component sources.
+1. Define the user problem, in-scope screens, constraints, and success criteria.
+2. Research the project, users, and relevant products; map shared screens and key states, and separate evidence from assumptions.
+3. Build an interactive HTML wireframe from suitable existing templates, blocks, and components, adapting them to the content and flow.
 4. Review the browser prototype with the user and iterate on specific feedback.
 5. Agree on a visual direction before applying brand styling and motion.
 6. Recheck interactions, responsive layouts, accessibility, and reduced motion.
-7. Hand off the HTML design with preview instructions, source notes, assumptions, and known gaps.
+7. Hand off the HTML design with preview instructions, source notes, assumptions, known gaps, a record of accepted/rejected/deferred feedback, and linked full-page captures of the agreed screens and themes.
 
 ## Install from a checkout
 
@@ -118,7 +98,7 @@ Open design prototypes through `localhost` over HTTP. A static HTML design can u
 
 ## Develop this workflow
 
-The source skill is in `.agents/skills/design-loop/`; its supporting references are packaged alongside it. Full test projects and browser-run artifacts stay outside the package. The five compact showcase screenshots are included so this README gallery also renders on the npm package page.
+The source skill is in `.agents/skills/design-loop/`; its supporting references are packaged alongside it. Full test projects and browser-run artifacts stay outside the package. Ten full-page showcase screenshots are included so the README gallery also renders on the npm package page.
 
 ## License
 

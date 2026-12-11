@@ -3,6 +3,11 @@
 ## Questions to answer
 -
 
+## Screen and state coverage
+| Screen or view | Key content/state | Shared shell or unique behavior |
+| --- | --- | --- |
+| | | |
+
 ## User and product evidence
 For each source, include a link or project path, date, and what it supports. Separate observed evidence from inference. If no direct user evidence is available, say so.
 

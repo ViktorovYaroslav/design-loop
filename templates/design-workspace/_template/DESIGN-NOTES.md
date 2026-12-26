@@ -5,6 +5,11 @@
 - Preview URL:
 - Runtime/build command:
 
+## Style tile and visual direction
+- Visual tile link:
+- Inspiration and component foundation reflected in the tile:
+- Agreed direction, constraints, and unresolved choices:
+
 ## User flow and states
 -
 

@@ -1,6 +1,6 @@
 # Design Loop v2
 
-An installable, human-guided workflow for designing web interfaces. It takes an idea through problem framing, research, an interactive HTML wireframe, review, visual direction, and design handoff. It prepares designs; building the application is a separate task.
+An installable, human-guided workflow for designing web interfaces. It takes an idea through problem framing, inspiration, component research, a style tile, an interactive HTML wireframe, review, and design handoff. It prepares designs; building the application is a separate task.
 
 ## Example project
 
@@ -21,11 +21,11 @@ The prototype combines adapted existing components and source patterns; the scre
 ## How the workflow works
 
 1. Define the user problem, in-scope screens, constraints, and success criteria.
-2. Research the project, users, and relevant products; map shared screens and key states, and separate evidence from assumptions.
-3. Build an interactive HTML wireframe from suitable existing templates, blocks, and components, adapting them to the content and flow.
-4. Review the browser prototype with the user and iterate on specific feedback.
-5. Agree on a visual direction before applying brand styling and motion.
-6. Recheck interactions, responsive layouts, accessibility, and reduced motion.
+2. Discuss inspiration to establish the desired character; propose references when the user has none.
+3. Research the project, users, relevant products, and suitable existing components, using the inspiration to inform their selection.
+4. Agree on a visual direction with a style tile grounded in the selected components and existing brand constraints.
+5. Build and review an interactive HTML wireframe; refine the direction if the review reveals new needs.
+6. Apply the agreed styling and motion, then recheck interactions, responsive layouts, accessibility, and reduced motion.
 7. Hand off the HTML design with preview instructions, source notes, assumptions, known gaps, a record of accepted/rejected/deferred feedback, and linked full-page captures of the agreed screens and themes.
 
 ## Install from a checkout
